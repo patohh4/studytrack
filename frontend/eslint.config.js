@@ -6,7 +6,7 @@ import prettier from "eslint-config-prettier";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  globalIgnores(["dist", "cypress/**"]),
+  globalIgnores(["dist", "coverage", "cypress/**"]),
   {
     files: ["**/*.{js,jsx}"],
     extends: [
@@ -18,6 +18,10 @@ export default defineConfig([
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
+  },
+  {
+    files: ["src/test/**"],
+    rules: { "react-refresh/only-export-components": "off" },
   },
   {
     files: ["**/*.test.{js,jsx}"],
