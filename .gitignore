@@ -12,3 +12,6 @@ supabase/.temp/
 # OS
 .DS_Store
 Thumbs.db
+
+# Залежності
+node_modules/

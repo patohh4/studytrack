@@ -50,7 +50,7 @@ export default function TaskDetails() {
         </div>
         <div>
           <dt>Статус</dt>
-          <dd>{status}</dd>
+          <dd data-cy="task-status">{status}</dd>
         </div>
       </dl>
 
@@ -61,11 +61,15 @@ export default function TaskDetails() {
       )}
 
       <div className={styles.actions}>
-        <Button onClick={() => toggleTask.mutate({ id: task.id, done: !done })}>
+        <Button
+          data-cy="task-toggle"
+          onClick={() => toggleTask.mutate({ id: task.id, done: !done })}
+        >
           {done ? "Повернути в роботу" : "Позначити виконаним"}
         </Button>
         <Button
           variant="secondary"
+          data-cy="task-delete"
           onClick={() =>
             deleteTask.mutate({ id: task.id }, { onSuccess: () => navigate("/tasks") })
           }

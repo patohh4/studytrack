@@ -12,8 +12,9 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "coverage": "vitest run --coverage",
-    "cy:open": "cypress open",
-    "e2e": "VITE_SUPABASE_URL=https://e2e.supabase.test VITE_SUPABASE_ANON_KEY=e2e-key start-server-and-test dev http://localhost:5173 \"cypress run\"",
+    "dev:e2e": "VITE_SUPABASE_URL=https://e2e.supabase.test VITE_SUPABASE_ANON_KEY=e2e-key vite",
+    "cy:open": "start-server-and-test dev:e2e http://localhost:5173 \"cypress open --e2e --browser chrome\"",
+    "e2e": "start-server-and-test dev:e2e http://localhost:5173 \"cypress run --e2e\"",
     "prepare": "cd .. && husky frontend/.husky"
   },
   "lint-staged": {
@@ -40,6 +41,7 @@
     "cypress": "^16.1.1",
     "eslint": "^10.10.0",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-cypress": "^7.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.6",
     "globals": "^17.12.0",

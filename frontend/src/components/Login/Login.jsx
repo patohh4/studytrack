@@ -63,7 +63,7 @@ export default function Login() {
           <h2 className={styles.title}>{isRegister ? "Створити акаунт" : "Увійти в акаунт"}</h2>
           <p className={styles.subtitle}>Продовжуй планувати навчання без зайвого шуму.</p>
 
-          <form className={styles.form} onSubmit={handleSubmit}>
+          <form className={styles.form} data-cy="auth-form" onSubmit={handleSubmit}>
             {isRegister && (
               <label className={styles.field}>
                 Ім&apos;я
@@ -97,8 +97,16 @@ export default function Login() {
               />
             </label>
 
-            {error && <p className={styles.error}>{error}</p>}
-            {message && <p className={styles.success}>{message}</p>}
+            {error && (
+              <p className={styles.error} data-cy="auth-error">
+                {error}
+              </p>
+            )}
+            {message && (
+              <p className={styles.success} data-cy="auth-message">
+                {message}
+              </p>
+            )}
 
             <Button type="submit" disabled={loading}>
               {isRegister ? "Зареєструватися" : "Увійти"}
@@ -118,6 +126,7 @@ export default function Login() {
             <button
               type="button"
               className={styles.link}
+              data-cy="auth-switch"
               onClick={() => setIsRegister(!isRegister)}
             >
               {isRegister ? "Увійти" : "Зареєструватися"}

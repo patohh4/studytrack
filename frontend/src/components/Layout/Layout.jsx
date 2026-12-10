@@ -39,6 +39,7 @@ export default function Layout() {
             <NavLink
               key={link.to}
               to={link.to}
+              data-cy={`nav-${link.to.slice(1)}`}
               className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ""}`}
             >
               <span className="material-symbols-outlined">{link.icon}</span>
@@ -50,8 +51,10 @@ export default function Layout() {
         <div className={styles.user}>
           <span className={styles.avatar}>{initials}</span>
           <div>
-            <p className={styles.userName}>{name}</p>
-            <button type="button" className={styles.logout} onClick={handleLogout}>
+            <p className={styles.userName} data-cy="user-name">
+              {name}
+            </p>
+            <button type="button" className={styles.logout} data-cy="logout" onClick={handleLogout}>
               Вийти
             </button>
           </div>

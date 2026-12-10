@@ -1,0 +1,29 @@
+[
+  {
+    "id": "t1",
+    "user_id": "user-1",
+    "title": "Лабораторна №9 — e2e-тести",
+    "description": "Покрити основні сценарії тестами Cypress",
+    "due_at": "2026-12-15T10:00:00Z",
+    "completed_at": null,
+    "course_id": "c1"
+  },
+  {
+    "id": "t2",
+    "user_id": "user-1",
+    "title": "Звіт ЛР6 з мереж",
+    "description": null,
+    "due_at": "2026-12-05T10:00:00Z",
+    "completed_at": null,
+    "course_id": "c2"
+  },
+  {
+    "id": "t3",
+    "user_id": "user-1",
+    "title": "Лабораторна №8 — unit-тести",
+    "description": null,
+    "due_at": "2026-12-01T10:00:00Z",
+    "completed_at": "2026-11-29T18:00:00Z",
+    "course_id": "c1"
+  }
+]

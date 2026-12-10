@@ -4,11 +4,13 @@ import styles from "./TaskCard.module.css";
 export default function TaskCard({ id, title, course, due, done, overdue, onToggle }) {
   return (
     <article
+      data-cy="task-card"
       className={`${styles.card} ${overdue ? styles.overdue : ""} ${done ? styles.done : ""}`}
     >
       <input
         type="checkbox"
         className={styles.check}
+        data-cy="task-toggle"
         checked={done}
         onChange={() => onToggle?.(id, !done)}
         aria-label={`Виконано: ${title}`}
