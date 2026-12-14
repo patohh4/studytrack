@@ -6,14 +6,7 @@ import "./index.css";
 import AuthProvider from "./context/AuthProvider.jsx";
 import { routes } from "./routes.jsx";
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      retry: 1,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
+const queryClient = new QueryClient();
 const router = createBrowserRouter(routes);
 
 createRoot(document.getElementById("root")).render(

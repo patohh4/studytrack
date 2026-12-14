@@ -18,7 +18,7 @@ export default function TaskForm({ onDone }) {
     createTask.mutate(
       {
         title: title.trim(),
-        dueDate: dueAt ? new Date(dueAt).toISOString() : null,
+        dueAt: dueAt ? new Date(dueAt).toISOString() : null,
         courseId: courseId || null,
       },
       {
