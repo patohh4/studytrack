@@ -26,7 +26,7 @@ export default function CourseList() {
         <h1 className={styles.title}>Курси</h1>
       </header>
 
-      <form className={styles.form} onSubmit={handleSubmit}>
+      <form className={styles.form} data-cy="course-form" onSubmit={handleSubmit}>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -46,7 +46,7 @@ export default function CourseList() {
         emptyText="Курсів поки немає"
       />
 
-      <div className={styles.grid}>
+      <div className={styles.grid} data-cy="course-list">
         {courses.map((course) => {
           const { total, percent } = courseProgress(tasks, course.id);
           return <CourseCard key={course.id} name={course.name} progress={percent} tasks={total} />;

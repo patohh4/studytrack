@@ -30,7 +30,11 @@ export default function Dashboard() {
           <p className={styles.eyebrow}>Мій тиждень</p>
           <h1 className={styles.title}>Завдання</h1>
         </div>
-        <Button icon={showForm ? "close" : "add"} onClick={() => setShowForm((value) => !value)}>
+        <Button
+          icon={showForm ? "close" : "add"}
+          data-cy="toggle-task-form"
+          onClick={() => setShowForm((value) => !value)}
+        >
           {showForm ? "Закрити" : "Нове завдання"}
         </Button>
       </header>
@@ -39,7 +43,7 @@ export default function Dashboard() {
 
       <div className={styles.stats}>
         {summary.map((item) => (
-          <div key={item.label} className={styles.stat}>
+          <div key={item.label} className={styles.stat} data-cy="stat">
             <strong className={styles.statValue}>{item.value}</strong>
             <span className={styles.statLabel}>{item.label}</span>
           </div>
@@ -51,6 +55,7 @@ export default function Dashboard() {
           <button
             key={item.id}
             role="tab"
+            data-cy={`filter-${item.id}`}
             aria-selected={filter === item.id}
             className={`${styles.filter} ${filter === item.id ? styles.filterActive : ""}`}
             onClick={() => setFilter(item.id)}
@@ -67,7 +72,7 @@ export default function Dashboard() {
         emptyText="Завдань поки немає"
       />
 
-      <div className={styles.list}>
+      <div className={styles.list} data-cy="task-list">
         {visible.map((task) => (
           <TaskCard
             key={task.id}

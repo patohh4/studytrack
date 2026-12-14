@@ -33,18 +33,32 @@ export default function TaskForm({ onDone }) {
   };
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form className={styles.form} data-cy="task-form" onSubmit={handleSubmit}>
       <label className={styles.field}>
         Назва
-        <input value={title} onChange={(e) => setTitle(e.target.value)} required />
+        <input
+          data-cy="task-title"
+          value={title}
+          onChange={(e) => setTitle(e.target.value)}
+          required
+        />
       </label>
       <label className={styles.field}>
         Термін
-        <input type="date" value={dueAt} onChange={(e) => setDueAt(e.target.value)} />
+        <input
+          data-cy="task-due"
+          type="date"
+          value={dueAt}
+          onChange={(e) => setDueAt(e.target.value)}
+        />
       </label>
       <label className={styles.field}>
         Курс
-        <select value={courseId} onChange={(e) => setCourseId(e.target.value)}>
+        <select
+          data-cy="task-course"
+          value={courseId}
+          onChange={(e) => setCourseId(e.target.value)}
+        >
           <option value="">Без курсу</option>
           {courses.map((course) => (
             <option key={course.id} value={course.id}>
@@ -56,7 +70,7 @@ export default function TaskForm({ onDone }) {
 
       {createTask.error && <p className={styles.error}>{createTask.error.message}</p>}
 
-      <Button type="submit" disabled={createTask.isPending}>
+      <Button type="submit" data-cy="task-submit" disabled={createTask.isPending}>
         {createTask.isPending ? "Збереження…" : "Додати завдання"}
       </Button>
     </form>

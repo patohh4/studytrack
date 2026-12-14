@@ -54,11 +54,20 @@ export default function Calendar() {
         ))}
 
         {cells.map((day, index) => (
-          <div key={index} className={`${styles.cell} ${day ? "" : styles.empty}`}>
+          <div
+            key={index}
+            data-cy={day ? `day-${day}` : undefined}
+            className={`${styles.cell} ${day ? "" : styles.empty}`}
+          >
             {day && <span className={styles.day}>{day}</span>}
             {day &&
               (byDay[day] ?? []).map((task) => (
-                <Link key={task.id} to={`/tasks/${task.id}`} className={styles.event}>
+                <Link
+                  key={task.id}
+                  to={`/tasks/${task.id}`}
+                  className={styles.event}
+                  data-cy="calendar-event"
+                >
                   {task.title}
                 </Link>
               ))}

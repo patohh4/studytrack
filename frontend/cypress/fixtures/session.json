@@ -1,0 +1,11 @@
+{
+  "access_token": "e2e-token",
+  "refresh_token": "e2e-refresh",
+  "token_type": "bearer",
+  "expires_in": 3600,
+  "user": {
+    "id": "user-1",
+    "email": "stas@uzhnu.edu.ua",
+    "user_metadata": { "full_name": "Станіслав Руснак" }
+  }
+}

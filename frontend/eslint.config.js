@@ -3,10 +3,11 @@ import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
 import prettier from "eslint-config-prettier";
+import pluginCypress from "eslint-plugin-cypress";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  globalIgnores(["dist", "coverage", "cypress/**"]),
+  globalIgnores(["dist", "coverage", "cypress/screenshots", "cypress/videos"]),
   {
     files: ["**/*.{js,jsx}"],
     extends: [
@@ -26,6 +27,10 @@ export default defineConfig([
   {
     files: ["**/*.test.{js,jsx}"],
     languageOptions: { globals: globals.node },
+  },
+  {
+    files: ["cypress/**/*.js"],
+    extends: [pluginCypress.configs.recommended],
   },
   prettier,
 ]);
