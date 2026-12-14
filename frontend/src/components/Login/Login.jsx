@@ -66,3 +66,8 @@ export default function Login() {
               {isRegister ? "Увійти" : "Зареєструватися"}
             </button>
           </p>
+        </div>
+      </section>
+    </main>
+  );
+}

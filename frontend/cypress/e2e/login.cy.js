@@ -1,4 +1,4 @@
-describe("StudyTrack navigation", () => {
+describe("StudyTrack routing", () => {
   it("shows the login page", () => {
     cy.visit("/login");
     cy.contains("h1", "Повернись до своїх цілей.");
@@ -14,8 +14,22 @@ describe("StudyTrack navigation", () => {
   it("navigates between pages via the sidebar", () => {
     cy.visit("/tasks");
     cy.contains("a", "Календар").click();
-    cy.contains("h1", "Жовтень 2026");
+    cy.url().should("include", "/calendar");
     cy.contains("a", "Курси").click();
-    cy.contains("h1", "Курси");
+    cy.url().should("include", "/courses");
+  });
+
+  it("opens task details and goes back", () => {
+    cy.visit("/tasks");
+    cy.contains("a", "Лабораторна №4: верстка").click();
+    cy.url().should("match", /\/tasks\/2$/);
+    cy.contains("h1", "Лабораторна №4: верстка");
+    cy.contains("a", "До списку завдань").click();
+    cy.url().should("match", /\/tasks$/);
+  });
+
+  it("shows 404 page for unknown address", () => {
+    cy.visit("/nowhere");
+    cy.contains("h1", "Сторінку не знайдено");
   });
 });

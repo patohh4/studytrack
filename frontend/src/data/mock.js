@@ -1,6 +1,7 @@
 export const tasks = [
   {
     id: 1,
+    description: "Налаштувати husky, lint-staged, ESLint та Prettier і створити PR.",
     title: "Лабораторна №3: git-hooks",
     course: "Веб-технології",
     due: "10 жовт",
@@ -9,19 +10,34 @@ export const tasks = [
   },
   {
     id: 2,
+    description: "Зверстати сторінки застосунку без CSS-фреймворків.",
     title: "Лабораторна №4: верстка",
     course: "Веб-технології",
     due: "12 жовт",
     important: true,
   },
-  { id: 3, title: "Практична з ООП", course: "ООП", due: "14 жовт" },
+  {
+    id: 3,
+    description: "Підготувати практичну роботу з класами та наслідуванням.",
+    title: "Практична з ООП",
+    course: "ООП",
+    due: "14 жовт",
+  },
   {
     id: 4,
+    description: "Написати реферат за обраною темою та оформити за зразком.",
     title: "Реферат з дискретної математики",
     course: "Дискретна математика",
     due: "18 жовт",
   },
-  { id: 5, title: "Тест з англійської", course: "Англійська мова", due: "9 жовт", done: true },
+  {
+    id: 5,
+    description: "Пройти онлайн-тест у Moodle.",
+    title: "Тест з англійської",
+    course: "Англійська мова",
+    due: "9 жовт",
+    done: true,
+  },
 ];
 
 export const courses = [
